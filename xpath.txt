@@ -1,0 +1,110 @@
+1. Absulute xpath
+/rootTagName/targerNodeTagName
+
+2.Relative xpath
+with attributes
+ //tagName[@attributeName='attributeValue']
+
+with multiple attributes
+//tagName[@attributeName='attributeValue' and @attributeName='attributeValue']
+//tagName[@attributeName='attributeValue' or @attributeName='attributeValue']
+
+with text() by using visible text
+
+ //tagName[text()='textValue']  
+
+'.' indicates text()
+
+contains() to locate partial dynamic element
+
+//tagName[contains(text(),'partialText')]
+
+group by index
+
+(//tagName[text()='value'])[index]------------------> indexing starts with 1
+(//tagName[@attributeName='attributeValue'])[index]------------------> indexing starts with 1
+
+
+starts with
+//tagName[starts-with(text(),'startingText')]
+//tagName[starts-with(@attributeName,'attributeStartingValue')]
+
+ends with
+//tagName[ends-with(text(),'startingText')]
+//tagName[ends-with(@attributeName,'attributeStartingValue')]
+
+
+not attribute
+//tagName[not(@attributName='attributeVal')]
+//tagName[not(text()/.='value')]
+//tagName[not(substring(text(),startingIndex,Length)='value')]
+//tagName[not(starts-with(text(),'startingText'))]
+//tagName[not(ends-with(@attributeName,'attributeEndingValue'))]
+
+substring()
+//tagName[substring(@attributeName,startingIndex,length)]
+//tagName[substring(@attributeName,startingIndex,length)='value']
+//tagName[substring(text(),startingIndex,Length)]
+//tagName[substring(text(),startingIndex,Length)='value']
+
+traversing
+to go to immediate parent
+
+/..
+/parent::parenttagname
+
+//tagName[@attributeName='attributeValue']/..
+//tagName[@attributeName='attributeValue']/parent::parentTagName
+
+
+to go to immediate child
+//tagName[text()/@attributeName='value']/childTagName[text()/@attributeName='value']
+//tagName[text()/@attributeName='value']/chlid::childTagName[text()/@attributeName='value']
+
+siblings
+
+//tagName[text()='value']/following-sibling::tagName
+//tagName[@attributeName='attributeValue']/following-sibling::tagName[@attributeName/text()='value']
+//tagName[text()='value']/following-sibling::tagName[@attributeName/text()='value']
+//tagName[text()/@attributeName='value']/preceding-sibling::tagName
+//tagName[text()/@attributeName='value']/preceding-sibling::tagName[@attributeName/text()='value']
+
+
+
+to goto any parent 
+//tagName[text()/@attributeName='value']/ancestor::tagName
+//tagName[text()/@attributeName='value']/ancestor::tagName[text()/@attributeName='value']
+
+
+to goto any child
+//tagName[text()/@attributeName='value']/descendant::tagName
+//tagName[text()/@attributeName='value']/descendant::tagName[text()/@attributeName='value']
+
+
+It is used to combine multiple XPath expressions. '|'
+
+//tagName[text()/@attributeName='value']|//tagName[text()/@attributeName='value']
+//get all names
+//div[@class="col col-7-12"]/child::div[@class="RG5Slk"]
+//get all price
+//div[@class="col col-5-12 mao5dl"]/descendant::div[@class="hZ3P6w DeU9vF"]
+
+//div[@class="col col-7-12"]/child::div[@class="RG5Slk"]|//div[@class="col col-5-12 mao5dl"]/descendant::div[@class="hZ3P6w DeU9vF"]
+
+
+to remove extra space
+//tagName[normalize-space(text()/@attributeName)='value']
+
+translate(text(),'what you want to replace', 'withWhat )
+
+//tagName[translate(text()/@attributeName,'whatToReplace','withWhat')]
+//tagName[translate(text()/@attributeName,'whatToReplace','withWhat')='value']-----------------> with condition
+
+svg tag elements
+
+//*[local-name()/name()='svg/g/path/math/soap/w' and @attributeName='attributeValue']
+//*[name()='svg']/child::*[name()='g'][@fill-rule="evenodd"]
+
+
+
+
